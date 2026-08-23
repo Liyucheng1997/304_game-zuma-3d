@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>祖玛 3D · Three.js</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <div class="hud-group">
+      <div class="hud-label">关卡</div>
+      <div id="hud-level" class="hud-value">1</div>
+    </div>
+    <div class="hud-group">
+      <div class="hud-label">分数</div>
+      <div id="hud-score" class="hud-value">0</div>
+    </div>
+    <div class="hud-group">
+      <div class="hud-label">生命</div>
+      <div id="hud-lives" class="hud-value">❤❤❤</div>
+    </div>
+    <div class="hud-group">
+      <div class="hud-label">剩余</div>
+      <div id="hud-remaining" class="hud-value">0</div>
+    </div>
+    <div class="hud-group hud-progress">
+      <div class="hud-label">危险</div>
+      <div class="bar"><div id="hud-danger" class="bar-fill"></div></div>
+    </div>
+  </div>
+
+  <div id="combo" class="hidden"></div>
+
+  <div id="overlay" class="overlay">
+    <div class="panel">
+      <h1>祖玛 3D</h1>
+      <p class="subtitle">Three.js 版本</p>
+      <ul class="howto">
+        <li>🖱️ 移动鼠标瞄准，左键发射彩球</li>
+        <li>🔁 右键或空格键交换当前 / 下一颗球</li>
+        <li>💥 三颗及以上同色相连即可消除，连锁消除有额外加分</li>
+        <li>☠️ 不要让球链到达终点的骷髅洞！</li>
+      </ul>
+      <button id="btn-start">开始游戏</button>
+    </div>
+  </div>
+
+  <div id="message" class="overlay hidden">
+    <div class="panel">
+      <h2 id="msg-title"></h2>
+      <p id="msg-body"></p>
+      <button id="btn-continue">继续</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
