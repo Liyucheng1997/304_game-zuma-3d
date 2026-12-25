@@ -2,9 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>祖玛 3D · Three.js</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>祖玛 3D · 神蛙与失落的神庙</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23c8881f'/><circle cx='16' cy='16' r='9' fill='%232fae4a'/></svg>" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" crossorigin />
   <script type="importmap">
     {
       "imports": {
@@ -15,53 +17,64 @@
   </script>
 </head>
 <body>
-  <div id="hud">
-    <div class="hud-group">
-      <div class="hud-label">关卡</div>
-      <div id="hud-level" class="hud-value">1</div>
+  <div id="stage"></div>
+  <div id="pops"></div>
+
+  <div id="hud" class="off">
+    <div class="hud-left">
+      <div id="hud-name"></div>
+      <div id="hud-hearts"></div>
     </div>
-    <div class="hud-group">
-      <div class="hud-label">分数</div>
-      <div id="hud-score" class="hud-value">0</div>
+    <div class="hud-mid">
+      <div class="zbar"><div id="hud-fill"></div><span id="hud-bar-label">ZUMA</span></div>
     </div>
-    <div class="hud-group">
-      <div class="hud-label">生命</div>
-      <div id="hud-lives" class="hud-value">❤❤❤</div>
-    </div>
-    <div class="hud-group">
-      <div class="hud-label">剩余</div>
-      <div id="hud-remaining" class="hud-value">0</div>
-    </div>
-    <div class="hud-group hud-progress">
-      <div class="hud-label">危险</div>
-      <div class="bar"><div id="hud-danger" class="bar-fill"></div></div>
+    <div class="hud-right">
+      <div id="hud-score">0</div>
+      <button class="ico" id="btn-mute" aria-label="静音"></button>
+      <button class="ico" id="btn-pause" aria-label="暂停"></button>
     </div>
   </div>
 
-  <div id="combo" class="hidden"></div>
+  <button id="rage" class="off" aria-label="释放太阳神光">
+    <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="43"/><circle id="rage-arc" cx="50" cy="50" r="43" pathLength="100"/></svg>
+    <span class="sun"></span><kbd>E</kbd>
+  </button>
+  <div id="buffs"></div>
+  <div id="shout"></div>
+  <div id="hint"></div>
 
-  <div id="overlay" class="overlay">
-    <div class="panel">
-      <h1>祖玛 3D</h1>
-      <p class="subtitle">Three.js 版本</p>
-      <ul class="howto">
-        <li>🖱️ 移动鼠标瞄准，左键发射彩球</li>
-        <li>🔁 右键或空格键交换当前 / 下一颗球</li>
-        <li>💥 三颗及以上同色相连即可消除，连锁消除有额外加分</li>
-        <li>☠️ 不要让球链到达终点的骷髅洞！</li>
+  <section id="scr-menu" class="screen">
+    <div class="menu-col">
+      <h1>祖玛</h1>
+      <p class="tag">神蛙与失落的神庙</p>
+      <button class="btn big" id="btn-play">开始冒险</button>
+      <button class="btn" id="btn-map">选择关卡</button>
+      <button class="btn" id="btn-endless">无尽试炼<small id="best"></small></button>
+      <ul class="keys">
+        <li><b>移动鼠标</b>瞄准，<b>左键</b>发射</li>
+        <li><b>右键 / 空格</b>交换口中与背上的珠子</li>
+        <li><b>E</b>怒气满时释放太阳神光</li>
       </ul>
-      <button id="btn-start">开始游戏</button>
     </div>
-  </div>
+  </section>
 
-  <div id="message" class="overlay hidden">
-    <div class="panel">
-      <h2 id="msg-title"></h2>
-      <p id="msg-body"></p>
-      <button id="btn-continue">继续</button>
+  <section id="scr-map" class="screen dim hidden">
+    <div class="sheet wide">
+      <header><h2>神庙地图</h2><button class="btn small" id="map-back">返回</button></header>
+      <div id="cards"></div>
     </div>
-  </div>
+  </section>
 
+  <section id="scr-dialog" class="screen dim hidden">
+    <div class="sheet">
+      <h2 id="dlg-title"></h2>
+      <div id="dlg-stars"></div>
+      <div id="dlg-body"></div>
+      <div id="dlg-btns"></div>
+    </div>
+  </section>
+
+  <div id="loading"><div class="ld-ball"></div><p id="ld-text">正在唤醒神庙</p><div class="ld-bar"><i id="ld-fill"></i></div></div>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
